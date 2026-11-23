@@ -12,7 +12,7 @@
 <body>
   <button id="sidebar-scrim" class="scrim" aria-label="Close conversations" hidden></button>
   <aside id="sidebar" aria-label="Conversations">
-    <a class="brand" href="/" aria-label="Midnight Chats home"><span class="moon">☾</span><span>midnight<span class="brand-subtitle">CHATS UNCENSORED</span></span></a>
+    <a class="brand" href="/" aria-label="Midnight Chats home"><img class="brand-icon" src="{{ url_for('static', filename='favicon.ico') }}" alt="" width="36" height="36"><span>midnight<span class="brand-subtitle">CHATS UNCENSORED</span></span></a>
     <button id="new-chat" class="new-chat"><span aria-hidden="true">＋</span> New conversation <span class="shortcut" aria-hidden="true">↗</span></button>
     <div class="sidebar-label">SAVED CONVERSATIONS <span id="chat-count">0</span></div>
     <nav id="saved-chats" aria-label="Saved conversations"><p class="sidebar-empty">A place for your conversations.<br>Save a chat to find it here.</p></nav>
@@ -36,7 +36,7 @@
     <div id="model-visibility-notice" class="model-visibility-notice" hidden><span>All installed models are hidden.</span><button id="show-model-manager" class="text-button" type="button">Manage models</button></div>
     <div class="conversation-bar"><div><h1 id="conversation-title">New conversation</h1><p id="conversation-meta">Your next thought starts here.</p></div><div class="chat-actions"><button id="delete-chat" class="text-button danger" hidden>Delete</button><button id="save-chat" class="save-button" disabled>Save conversation <span aria-hidden="true">↗</span></button></div></div>
     <section id="chat-scroll" aria-label="Chat messages" tabindex="0">
-      <div id="welcome" class="welcome"><div class="welcome-mark" aria-hidden="true">☾</div><h2>Uncensored Information<br>On your terms.</h2><p>Choose a local model and follow your curiosity.<br>Everything stays between you and your device.</p></div>
+      <div id="welcome" class="welcome"><img class="welcome-mark" src="{{ url_for('static', filename='favicon.ico') }}" alt="" width="78" height="78"><h2>Uncensored Information<br>On your terms.</h2><p>Choose a local model and follow your curiosity.<br>Everything stays between you and your device.</p></div>
       <div id="messages" class="messages"></div>
     </section>
     <div class="composer-area"><div id="notice" role="status" hidden></div><form id="composer"><label class="sr-only" for="prompt">Message</label><textarea id="prompt" rows="1" placeholder="Message your local model…" maxlength="100000" required></textarea><div class="composer-bottom"><span id="composer-hint">Enter to send · Shift + Enter for a new line</span><button id="stop" class="send-button" type="button" aria-label="Stop generation" title="Stop generation" hidden>■</button><button id="send" class="send-button" type="submit" aria-label="Send message" title="Send message" disabled>↑</button></div></form><p class="footnote">Local models can make mistakes. Take a moment to check what matters.</p></div>
