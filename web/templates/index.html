@@ -16,7 +16,7 @@
     <button id="new-chat" class="new-chat"><span aria-hidden="true">＋</span> New conversation <span class="shortcut" aria-hidden="true">↗</span></button>
     <div class="sidebar-label">SAVED CONVERSATIONS <span id="chat-count">0</span></div>
     <nav id="saved-chats" aria-label="Saved conversations"><p class="sidebar-empty">A place for your conversations.<br>Save a chat to find it here.</p></nav>
-    <div class="sidebar-footer"><span class="local-icon" aria-hidden="true">⌘</span><div>Local by design<small>Stored on this device · Ollama</small></div></div>
+    <div class="sidebar-footer"><img class="local-icon" src="{{ url_for('static', filename='favicon.ico') }}" alt="" aria-hidden="true" width="20" height="20"><div>{{ device_name }}<small>Midnight Machines · Ollama</small></div></div>
   </aside>
   <main>
     <header>

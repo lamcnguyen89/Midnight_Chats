@@ -32,6 +32,11 @@ class AppTests(unittest.TestCase):
             with self.client.get(asset) as response:
                 self.assertEqual(response.status_code, 200)
 
+    def test_sidebar_displays_server_hostname(self):
+        with patch("main.socket.gethostname", return_value="midnight-test"):
+            response = self.client.get("/")
+        self.assertIn(b"<div>midnight-test<small>Midnight Machines", response.data)
+
     def test_named_conversation_survives_restart_and_can_be_renamed_and_deleted(self):
         response = self.client.post("/api/conversations", json=self.chat)
         self.assertEqual(response.status_code, 200)

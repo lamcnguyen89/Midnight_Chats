@@ -3,6 +3,7 @@
 import json
 import logging
 import signal
+import socket
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -122,7 +123,7 @@ def create_app(test_config=None):
 
     @app.get("/")
     def index():
-        return render_template("index.html")
+        return render_template("index.html", device_name=socket.gethostname())
 
     @app.get("/api/system/vram")
     def vram():
