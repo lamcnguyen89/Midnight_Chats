@@ -108,7 +108,7 @@ class InstallerTests(InstallerFixture):
                          (PROJECT_ROOT / "systemd/midnight-chats.service").read_bytes())
         self.assertIn(["systemctl", "daemon-reload"], self.calls())
         self.assertIn(["systemctl", "enable", "midnight-chats.service"], self.calls())
-        self.assertNotIn(["systemctl", "restart", "midnight-chats.service"], self.calls())
+        self.assertIn(["systemctl", "restart", "midnight-chats.service"], self.calls())
 
     def test_reruns_preserve_configuration_saved_chats_and_logs(self):
         marker = self.root / "must-not-execute"
@@ -145,10 +145,20 @@ class InstallerTests(InstallerFixture):
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn(["systemctl", "restart", "midnight-chats.service"], self.calls())
 
-    def test_start_option_refuses_to_take_over_running_manual_instance(self):
+    def test_no_start_installs_and_enables_without_starting_manual_instance(self):
         (self.project / "instance").mkdir()
         (self.project / "instance/gunicorn.pid").write_text(str(os.getpid()) + "\n")
-        result = self.run_installer("--start")
+        result = self.run_installer("--no-start")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertTrue(self.unit.exists())
+        self.assertIn(["systemctl", "enable", "midnight-chats.service"], self.calls())
+        self.assertFalse(any(call[:2] in (["systemctl", "start"], ["systemctl", "restart"])
+                             for call in self.calls()))
+
+    def test_default_refuses_to_take_over_running_manual_instance(self):
+        (self.project / "instance").mkdir()
+        (self.project / "instance/gunicorn.pid").write_text(str(os.getpid()) + "\n")
+        result = self.run_installer()
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("outside systemd", result.stderr)
         self.assertTrue(self.unit.exists())

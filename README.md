@@ -85,9 +85,9 @@ For an automatic installation, run as your normal Linux user:
 
 The installer works from any working directory. It creates or reuses `.venv`,
 installs `requirements.txt`, creates `.env` from `.env.example` only when missing,
-validates the app configuration, and installs and enables the systemd service
-for the next boot. It renders the unit for the actual checkout path and service
-user. Existing `.env`, saved chats, and logs are preserved. Administrator access
+validates the app configuration, installs and enables the systemd service
+for future boots, and starts it immediately. It renders the unit for the actual
+checkout path and service user. Existing `.env`, saved chats, and logs are preserved. Administrator access
 is requested through `sudo` only for the systemd installation commands.
 
 Python 3.10+ with venv support, sudo, and a Linux systemd installation are
@@ -96,15 +96,16 @@ the default Python. Ollama and Avahi must already be installed for local
 inference and the friendly hostname. Set `MIDNIGHT_PYTHON=/path/to/python3`
 when invoking the installer to select a different Python executable.
 
-For a fresh installation that should also start immediately:
+To install and enable the service for the next boot without starting it now:
 
 ```bash
-./scripts/install.sh --start
+./scripts/install.sh --no-start
 ```
 
-`--start` restarts an existing systemd-managed instance. It reports an error if
-a manual process referenced by `instance/gunicorn.pid` is still running, so
-stop that instance first. Run `./scripts/install.sh --help` for usage.
+The default installation restarts an existing systemd-managed instance. It
+reports an error if a manual process referenced by `instance/gunicorn.pid` is still running, so
+stop that instance first. `--start` is still accepted for compatibility.
+Run `./scripts/install.sh --help` for usage.
 
 To toggle the service immediately:
 
@@ -314,7 +315,8 @@ tail -f logs/application.log logs/access.log logs/server.log
 ## Start automatically with systemd (optional)
 
 `./scripts/install.sh` automates the setup and service installation described
-below; `--start` also starts/restarts the service immediately.
+below and starts/restarts the service immediately. Use `--no-start` to install
+and enable it for the next boot without starting it now.
 
 `systemd/midnight-chats.service` is configured for this Thor's existing user
 `malneyugnfl` and checkout at `/home/malneyugnfl/SoftwareDev/Midnight_Chats`.

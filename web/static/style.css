@@ -1,6 +1,7 @@
 :root { color-scheme: dark; --bg: #171b20; --sidebar: #11151a; --surface: #20262d; --border: #30363d; --text: #ecece5; --muted: #969d9f; --accent: #c0d5a6; --accent-dark: #20291c; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-size: 14px; display: flex; height: 100dvh; }
+/* You can customize the background image and its appearance here */
 button, input, textarea, select { font: inherit; }
 button, a, select, textarea, input { -webkit-tap-highlight-color: transparent; }
 button { cursor: pointer; color: inherit; border: 0; }
@@ -28,7 +29,28 @@ aside { width: 274px; flex-shrink: 0; padding: 33px 20px 18px; background: var(-
 .sidebar-footer { border-top: 1px solid #282f34; padding: 20px 8px 3px; margin-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 12px; color: #b7bfba; }
 .local-icon { box-sizing: content-box; flex-shrink: 0; object-fit: contain; border: 1px solid #3b453a; border-radius: 8px; padding: 8px 10px; }
 .sidebar-footer small { display: block; color: #737e81; font-size: 10px; margin-top: 5px; }
-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; isolation: isolate; overflow: hidden; background: var(--bg); }
+/* Keep the scenery on its own layer so the chat and controls stay crisp. */
+main::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  pointer-events: none;
+  background: url("background.jpg") center / cover no-repeat;
+  filter: blur(2px) saturate(.45);
+  opacity: .7;
+}
+main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #120d1ce6 0%, #120d1c40 32%, #120d1c70 68%, var(--bg) 100%),
+    linear-gradient(90deg, #120d1c99, #120d1c26 45%, #120d1c99);
+}
 header { min-height: 90px; flex-shrink: 0; border-bottom: 1px solid #2a3036; padding: 12px 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(170px, 220px) auto; align-items: center; gap: 20px; }
 .model-control { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .model-control select { min-width: 0; flex: 1; }

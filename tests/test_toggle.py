@@ -63,6 +63,7 @@ os.execv("/usr/bin/rm", ["/usr/bin/rm", *args])
         self.assertEqual(state["active"], "active")
         self.assertTrue(state["enabled"])
         self.assertIn(["systemctl", "start", "midnight-chats.service"], self.calls())
+        self.assertNotIn(["systemctl", "restart", "midnight-chats.service"], self.calls())
         self.assertTrue((self.project / ".env").exists())
 
     def test_running_service_is_removed_and_data_is_preserved(self):
@@ -144,6 +145,7 @@ os.execv("/usr/bin/rm", ["/usr/bin/rm", *args])
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("left untouched", result.stderr)
         self.assertNotIn(["systemctl", "start", "midnight-chats.service"], self.calls())
+        self.assertNotIn(["systemctl", "restart", "midnight-chats.service"], self.calls())
 
     def test_stale_manual_pid_file_is_cleared(self):
         (self.project / "instance").mkdir()

@@ -4,12 +4,14 @@ set -Eeuo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: ./scripts/install.sh [--start]
+Usage: ./scripts/install.sh [--start | --no-start]
 
 Create/reuse .venv, install requirements, create .env if missing, and install
-and enable midnight-chats.service at boot. Existing .env and chats are kept.
+and enable midnight-chats.service at boot, then start/restart it immediately.
+Existing .env and chats are kept.
 
-  --start    Also start/restart the systemd service immediately.
+  --start    Start/restart immediately (the default; kept for compatibility).
+  --no-start Install and enable for the next boot without starting/restarting.
   -h, --help Show this help.
 
 Run as your normal Linux user; sudo is used for systemd installation only.
@@ -22,10 +24,11 @@ fail() {
     exit 1
 }
 
-start_now=false
+start_now=true
 for argument in "$@"; do
     case "$argument" in
         --start) start_now=true ;;
+        --no-start) start_now=false ;;
         -h|--help) usage; exit 0 ;;
         *) usage >&2; fail "Unknown option: $argument" ;;
     esac
@@ -172,6 +175,7 @@ if [[ "$start_now" == true ]]; then
     fi
     as_root systemctl restart "$service_name"
     systemctl --no-pager --full status "$service_name"
+    printf '\n%s is running and enabled at boot.\n' "$service_name"
 else
     printf '\nInstalled and enabled %s for the next boot.\n' "$service_name"
     printf 'To start it now after stopping any manual instance: sudo systemctl start %s\n' "$service_name"

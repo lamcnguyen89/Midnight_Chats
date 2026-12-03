@@ -73,7 +73,7 @@ fi
 
 printf 'Installing and starting %s.\n' "$service_name"
 # Prepare and validate everything before interrupting a manually running app.
-"$project_dir/scripts/install.sh"
+"$project_dir/scripts/install.sh" --no-start
 
 as_root "$project_dir/.venv/bin/python" - "$project_dir" <<'PY'
 import os
