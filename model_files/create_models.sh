@@ -17,5 +17,6 @@ ollama create qwen3.8-uncensored:27b -f "$model_files_dir/qwen3.8-27b-uncensored
 ollama create llama3.2-uncensored:3b -f "$model_files_dir/llama3.2-3b-uncensored.Modelfile"
 ollama create dolphin-mixtral-uncensored:8x22b -f "$model_files_dir/dolphin-mixtral-8x22b-uncensored.Modelfile"
 ollama create devstral-98k:latest -f "$model_files_dir/devstral-98k-uncensored.Modelfile"
+ollama create qwen4-262k:latest -f "$model_files_dir/qwen4_35b_262k.Modelfile"
 
 printf '%s\n' 'All seven variants registered. Refresh the Midnight Chats model list.'
